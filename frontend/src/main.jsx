@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowRight, AudioLines, Camera, CirclePlus, Compass, Heart, LogOut, MessageCircle, Radio, Send, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, AudioLines, Camera, CirclePlus, Compass, Heart, LogOut, MessageCircle, Plus, Radio, Send, X } from 'lucide-react';
 import './styles.css';
 
 const apiBase = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/$/, '');
@@ -251,7 +251,7 @@ function App() {
 
   useEffect(() => { load(); }, []);
   function newPost() {
-    document.getElementById('compose').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('compose').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     textarea.current?.focus({ preventScroll: true });
   }
 
@@ -283,6 +283,7 @@ function App() {
       </div>
       <aside className="guide panel"><div className="guide-icon"><MessageCircle size={21} /></div><h2>Join the conversation</h2><p>Anyone can read the feed. Sign in to share posts, like, and comment.</p>{!session && <button className="text-button" onClick={() => setMode('signup')}>Create an account <ArrowRight size={16} /></button>}</aside>
     </main>
+    <button type="button" className="mobile-compose" aria-label="Jump to post composer" onClick={newPost}><Plus size={25} /></button>
     {mode && <AuthDialog key={mode} mode={mode} onMode={setMode} onClose={() => setMode(null)} onSuccess={data => { saveSession(data); setMode(null); setNotice('Signed in as @' + data.user.username + '.'); }} />}
   </>;
 }

@@ -1,6 +1,6 @@
 # Orbit Social
 
-A mini social posting app for the 3W Full Stack Internship assignment. Orbit uses the reference screenshots' dark feed, inline composer, and compact interaction controls as inspiration for its own visual design.
+A mini social posting app for the 3W Full Stack Internship assignment. Orbit uses the reference screenshots' light feed, rounded photo cards, and compact interaction controls as inspiration for its own visual design.
 
 ## Features
 
